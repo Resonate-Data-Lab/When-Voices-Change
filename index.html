@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Record &amp; play back</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <h1>Record a sentence</h1>
+      <p class="lead">
+        Recording uses the browser’s <strong>MediaRecorder</strong> API. Playback uses the
+        <strong>Web Audio API</strong> (<code>AudioContext</code>, <code>WaveShaperNode</code>,
+        filters, gains) so you hear distorted audio on the default output. Each time you press
+        <strong>Start recording</strong>, the next playback uses a heavier distortion preset.
+      </p>
+
+
+      <div class="controls">
+        <button type="button" id="record" class="btn btn-primary" aria-pressed="false">
+          Start recording
+        </button>
+        <button type="button" id="playAgain" class="btn btn-secondary" hidden>
+          Play again
+        </button>
+        <button type="button" id="resetTier" class="btn btn-secondary">
+          Reset to tier 1
+        </button>
+      </div>
+
+      <section class="tier-panel" aria-labelledby="tier-heading">
+        <h2 id="tier-heading" class="tier-heading">Distortion tier</h2>
+        <p id="tierDisplay" class="tier-display" aria-live="polite">
+          <strong>Tier 1</strong> is next — mildest distortion. If this line never updates, hard-refresh
+          the page (⌘⇧R or Ctrl+Shift+R) so the latest <code>app.js</code> loads.
+        </p>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
